@@ -1,9 +1,9 @@
-import ToggleBtn from './ToggleBtn';
-import Link from 'next/link';
-import ToggleTheme from './ToggleTheme';
-import LocalSwitcher from './LocalSwitcher';
+import LocalSwitcher from '@/app/components/LocalSwitcher';
+import ToggleBtn from '@/app/components/ToggleBtn';
+import ToggleTheme from '@/app/components/ToggleTheme';
+import { Link } from '@/i18n/navigation';
 
-const Header = () => {
+const Header = (): React.JSX.Element => {
   return (
     <header
       className='fixed left-1/2 z-20 mx-auto flex h-14 w-full max-w-screen-2xl -translate-x-1/2 items-center justify-between border-b-[1px] border-darkBlue bg-opacity-40 px-6 backdrop-blur-[5px] transition-[border-color] duration-500

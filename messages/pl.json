@@ -12,11 +12,20 @@
     "leaveMessageButton": "Kontakt"
   },
   "ProjectsPage": {
+    "clear": "Wyczyść wyszukiwanie",
+    "empty": "Nie znaleziono projektów.",
+    "error": "Nie udało się wczytać projektów.",
+    "retry": "Spróbuj ponownie",
     "title": "Projekty",
     "searchInputLabel": "Wyszukaj projekty",
     "searchInputPlaceholder": "Wyszukaj po nazwie lub tagach.."
   },
   "ContactPage": {
+    "sent": "Wiadomość została wysłana.",
+    "invalid": "Sprawdź dane formularza.",
+    "verificationFailed": "Weryfikacja reCAPTCHA nie powiodła się. Spróbuj ponownie.",
+    "sendFailed": "Nie udało się wysłać wiadomości. Spróbuj ponownie.",
+    "tooLong": "Wartość jest za długa.",
     "title": "Kontakt",
     "paragraph1": "Zacznijmy wspólnie pracę nad Twoim kolejnym projektem Frontend/React!",
     "paragraph2": "Jeśli szukasz rzetelnego i pełnego zapału programisty Frontend/React, z którym mógłbyś współpracować, połączmy siły i stwórzmy coś niesamowitego. Zobowiązuję się do świadczenia usług na najwyższym poziomie oraz gwarantuję, że Twój projekt zostanie ukończony na czas i w ramach założonego budżetu.",
@@ -49,6 +58,11 @@
 
   },
   "Navigation": {
+    "menu": "Menu nawigacji",
+    "theme": "Zmień motyw",
+    "skills": "Umiejętności",
+    "loading": "Ładowanie…",
+    "language": "Zmień język",
     "home": "Strona główna",
     "projects": "Projekty",
     "contact": "Kontakt",

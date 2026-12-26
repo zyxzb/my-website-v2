@@ -1,7 +1,8 @@
-import { getRequestConfig } from 'next-intl/server';
-import { hasLocale } from 'next-intl';
-import { locale as getRootLocale } from 'next/root-params';
 import { notFound } from 'next/navigation';
+import { locale as getRootLocale } from 'next/root-params';
+import { hasLocale } from 'next-intl';
+import { getRequestConfig } from 'next-intl/server';
+
 import { routing } from '@/i18n/routing';
 
 export default getRequestConfig(async ({ locale }) => {

@@ -1,8 +1,10 @@
 'use client';
 
 import { useLayoutEffect } from 'react';
-import type { ReactNode } from 'react';
+
 import { useThemeStore } from '@/lib/store.theme';
+
+import type { ReactNode } from 'react';
 
 const ThemeProvider = ({
   children,

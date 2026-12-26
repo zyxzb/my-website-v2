@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl';
 
-const FormText = () => {
+const FormText = (): React.JSX.Element => {
   const t = useTranslations('ContactPage');
 
   return (

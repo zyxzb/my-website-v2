@@ -1,10 +1,16 @@
-import Link from 'next/link';
-import { urlFor } from '@/lib/sanity';
 import Image from 'next/image';
-import type { Project } from '@/lib/queries';
-import Tags from './Tags';
+import Link from 'next/link';
 
-const Card = ({ project }: { project: Project }): React.JSX.Element => {
+import Tags from '@/app/components/Tags';
+
+import type { Project } from '@/lib/queries';
+
+type CardProps = {
+  project: Project;
+  onTagClick: (tag: string) => void;
+};
+
+const Card = ({ project, onTagClick }: CardProps): React.JSX.Element => {
   const { name, githubUrl, liveUrl, cover, tags } = project;
 
   return (
@@ -23,32 +29,35 @@ const Card = ({ project }: { project: Project }): React.JSX.Element => {
               {`</>`}
             </Link>
           ) : null}
-          <Link
-            href={liveUrl}
-            className='underline-offset-2 hover:underline'
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            Url
-          </Link>
+          {liveUrl ? (
+            <Link
+              href={liveUrl}
+              className='underline-offset-2 hover:underline'
+              target='_blank'
+              rel='noopener noreferrer'
+            >
+              Url
+            </Link>
+          ) : null}
         </div>
       </div>
-      {cover?.image.asset?._ref ? (
+      {cover ? (
         <Image
-          src={urlFor(cover.image).url()}
+          src={cover.url}
           alt={name}
           className='h-auto w-full'
-          width={cover.dimensions?.width ?? 500}
-          height={cover.dimensions?.height ?? 300}
+          width={cover.width}
+          height={cover.height}
           sizes='(min-width: 1536px) 616px, (min-width: 768px) calc(50vw - 152px), calc(100vw - 24px)'
           placeholder={cover.lqip ? 'blur' : 'empty'}
           blurDataURL={cover.lqip || undefined}
         />
       ) : null}
-      {/* Tech  */}
-      <div className={`max-h-max w-full p-2 text-sm lg:p-3`}>
-        <Tags tags={tags} />
-      </div>
+      {tags.length > 0 ? (
+        <div className={`max-h-max w-full p-2 text-sm lg:p-3`}>
+          <Tags tags={tags} onTagClick={onTagClick} />
+        </div>
+      ) : null}
     </div>
   );
 };

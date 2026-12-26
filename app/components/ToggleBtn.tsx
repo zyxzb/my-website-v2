@@ -1,9 +1,13 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import { useGlobalStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 
-const ToggleBtn = () => {
+const ToggleBtn = (): React.JSX.Element => {
+  const t = useTranslations('Navigation');
+
   const toggleNav = useGlobalStore((store) => store.toggleNav);
   const isNavOpen = useGlobalStore((store) => store.isNavOpen);
 
@@ -14,7 +18,10 @@ const ToggleBtn = () => {
       )}
       onClick={() => toggleNav()}
       type='button'
-      aria-label='toggle navigation'
+      id='navigation-toggle'
+      aria-controls='main-navigation'
+      aria-expanded={isNavOpen}
+      aria-label={t('menu')}
     >
       <div className='flex h-[20px] w-[20px] origin-center transform flex-col justify-between overflow-hidden transition-all duration-300'>
         <div

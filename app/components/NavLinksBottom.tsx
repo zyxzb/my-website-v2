@@ -1,14 +1,15 @@
-import { socialLinks } from '@/constants/social-links';
-import { Link } from '@/i18n/navigation';
 import { MdMail } from 'react-icons/md';
 
-const NavLinksBottom = () => {
+import { socialLinks } from '@/constants/social-links';
+import { Link } from '@/i18n/navigation';
+
+const NavLinksBottom = (): React.JSX.Element => {
   return (
     <div>
       <ul className='flex flex-col p-6 xSmallHeight:flex-row xSmallHeight:justify-between'>
         {socialLinks.map((link) => {
           return (
-            <li key={link.id}>
+            <li key={link.url}>
               <Link
                 href={link.url}
                 target='_blank'

@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
-import Small from '../components/Small';
+
+import Small from '@/app/components/Small';
 import { Link } from '@/i18n/navigation';
 
 export default function NotFoundPage() {

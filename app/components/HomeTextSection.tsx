@@ -1,7 +1,8 @@
-import { Link } from '@/i18n/navigation';
 import { useTranslations } from 'next-intl';
 
-const HomeTextSection = () => {
+import { Link } from '@/i18n/navigation';
+
+const HomeTextSection = (): React.JSX.Element => {
   const t = useTranslations('HomePage');
 
   return (

@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server';
+
 import TitleAnimation from '@/app/components/TitleAnimation';
 
 const TitleAnimationWrapper = async (): Promise<React.JSX.Element> => {

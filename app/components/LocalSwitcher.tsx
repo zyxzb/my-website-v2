@@ -1,49 +1,47 @@
 'use client';
 
-import { useLocale } from 'next-intl';
 import { useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
 import { useTransition } from 'react';
-import type { ChangeEvent } from 'react';
-import { usePathname } from 'next/navigation';
 import { IoChevronDownOutline } from 'react-icons/io5';
 
-export default function LocalSwitcher() {
+import { routing } from '@/i18n/routing';
+
+import type { ChangeEvent } from 'react';
+
+const LocalSwitcher = (): React.JSX.Element => {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const localActive = useLocale();
-  const pathname = usePathname();
+  const t = useTranslations('Navigation');
 
-  const onSelectChange = (e: ChangeEvent<HTMLSelectElement>) => {
-    const nextLocale = e.target.value;
+  const onSelectChange = (event: ChangeEvent<HTMLSelectElement>): void => {
+    const url: URL = new URL(window.location.href);
+    const segments: string[] = url.pathname.split('/');
+    segments[1] = event.target.value;
+    url.pathname = segments.join('/');
 
-    startTransition(() => {
-      const segments = pathname.split('/');
-
-      if (segments[1] === 'en' || segments[1] === 'pl') {
-        segments[1] = nextLocale;
-      }
-
-      const newPath = segments.join('/');
-
-      router.replace(newPath, { scroll: false });
+    startTransition((): void => {
+      router.replace(`${url.pathname}${url.search}${url.hash}`, {
+        scroll: false,
+      });
     });
   };
 
   return (
     <label className='relative inline-flex items-center border'>
-      <p className='sr-only'>change language</p>
+      <span className='sr-only'>{t('language')}</span>
       <select
-        defaultValue={localActive}
+        value={localActive}
         className='appearance-none bg-transparent py-0.5 pl-2 pr-7'
         onChange={onSelectChange}
         disabled={isPending}
       >
-        <option className='text-darkBlue' value='en'>
-          EN
-        </option>
-        <option className='text-darkBlue' value='pl'>
-          PL
-        </option>
+        {routing.locales.map((locale: string) => (
+          <option key={locale} className='text-darkBlue' value={locale}>
+            {locale.toUpperCase()}
+          </option>
+        ))}
       </select>
       <IoChevronDownOutline
         aria-hidden='true'
@@ -51,4 +49,6 @@ export default function LocalSwitcher() {
       />
     </label>
   );
-}
+};
+
+export default LocalSwitcher;

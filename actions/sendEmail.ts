@@ -1,26 +1,21 @@
-'use server'; // Marks this as a Server Action
+'use server';
 
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
 
-const formSchema = z.object({
-  firstName: z.string().min(1, 'Imię jest wymagane'),
-  lastName: z.string().optional(),
-  email: z.string().email('Nieprawidłowy email'),
-  phone: z.string().optional(),
-  message: z.string().min(1, 'Wiadomość jest wymagana'),
-  gRecaptchaToken: z.string().min(1, 'Brak tokena reCAPTCHA'),
+import { contactSchema } from '@/lib/contact';
+
+const formSchema = contactSchema.extend({
+  gRecaptchaToken: z.string().trim().min(1),
 });
 
-export async function sendEmail(formData: unknown) {
+type SendResult = 'sent' | 'invalid' | 'verificationFailed' | 'sendFailed';
+
+export const sendEmail = async (formData: unknown): Promise<SendResult> => {
   const parsed = formSchema.safeParse(formData);
 
   if (!parsed.success) {
-    return {
-      success: false,
-      message: 'Nieprawidłowe dane formularza.',
-      errors: parsed.error.flatten(),
-    };
+    return 'invalid';
   }
 
   const { firstName, lastName, email, phone, message, gRecaptchaToken } =
@@ -44,27 +39,18 @@ export async function sendEmail(formData: unknown) {
       },
     );
 
-    const recaptchaData = await recaptchaResponse.json();
-    console.log(recaptchaData);
-    if (!recaptchaData.success) {
-      return {
-        success: false,
-        message: 'Weryfikacja reCAPTCHA nie powiodła się.',
-      };
+    if (!recaptchaResponse.ok) {
+      return 'verificationFailed';
     }
 
-    if (recaptchaData.action && recaptchaData.action !== 'inquirySubmit') {
-      return {
-        success: false,
-        message: 'Nieprawidłowa akcja reCAPTCHA.',
-      };
-    }
-
-    if (typeof recaptchaData.score === 'number' && recaptchaData.score < 0.5) {
-      return {
-        success: false,
-        message: 'Wiadomość wygląda podejrzanie.',
-      };
+    const verification = await recaptchaResponse.json();
+    if (
+      verification?.success !== true ||
+      verification.action !== 'inquirySubmit' ||
+      typeof verification.score !== 'number' ||
+      verification.score < 0.5
+    ) {
+      return 'verificationFailed';
     }
 
     const transporter = nodemailer.createTransport({
@@ -80,20 +66,19 @@ export async function sendEmail(formData: unknown) {
       to: process.env.NEXT_GMAIL_EMAIL_ADDRESS,
       replyTo: email,
       subject: 'Nowa wiadomość ze strony internetowej!',
-      html: `
-        <h3>Masz nową wiadomość ze strony internetowej!</h3>
-        <br/>
-        <p>Imię: ${firstName}</p>
-        ${lastName && `<p>Nazwisko:${lastName}</p>`}
-        <p>Adres e-mail nadawcy: ${email}</p>
-        ${phone && `<p>Numer nadawcy: ${phone}</p>`}
-        <p>Wiadomość: ${message}</p>
-      `,
+      text: [
+        `Imię: ${firstName}`,
+        lastName && `Nazwisko: ${lastName}`,
+        `E-mail: ${email}`,
+        phone && `Telefon: ${phone}`,
+        `\nWiadomość:\n${message}`,
+      ]
+        .filter(Boolean)
+        .join('\n'),
     });
 
-    return { success: true, message: 'Email sent successfully!' };
-  } catch (error) {
-    console.error(error);
-    return { success: false, message: 'Failed to send email.' };
+    return 'sent';
+  } catch {
+    return 'sendFailed';
   }
-}
+};

@@ -1,7 +1,9 @@
 import Link from 'next/link';
-import Small from './components/Small';
+
+import Small from '@/app/components/Small';
 import ThemeScript from '@/app/components/ThemeScript';
 import { inconsolata } from '@/fonts/fonts';
+
 import '@/app/globals.css';
 
 const NotFound = (): React.JSX.Element => {

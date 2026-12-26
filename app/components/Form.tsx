@@ -1,70 +1,59 @@
 'use client';
 
-import { useTransition } from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import toast from 'react-hot-toast';
 import { useTranslations } from 'next-intl';
+import { useTransition } from 'react';
 import { useGoogleReCaptcha } from 'react-google-recaptcha-v3';
-
-import Input from './Input';
-import TextArea from './TextArea';
+import { useForm } from 'react-hook-form';
+import toast from 'react-hot-toast';
 
 import { sendEmail } from '@/actions/sendEmail';
+import Input from '@/app/components/Input';
+import TextArea from '@/app/components/TextArea';
+import { contactSchema } from '@/lib/contact';
 
-const Form = () => {
+import type { ContactData } from '@/lib/contact';
+import type { SubmitHandler } from 'react-hook-form';
+
+const Form = (): React.JSX.Element => {
   const [isPending, startTransition] = useTransition();
   const t = useTranslations('ContactPage');
   const { executeRecaptcha } = useGoogleReCaptcha();
-
-  const validationSchema = z.object({
-    firstName: z.string().min(1, { message: t('firstNameZodValidation') }),
-    lastName: z.string().optional(),
-    email: z
-      .string()
-      .min(1, { message: t('emailLengthZodValidation') })
-      .email({
-        message: t('emailValidZodValidation'),
-      }),
-    phone: z.string().optional(),
-    message: z.string().min(1, { message: t('messageZodValidation') }),
-  });
-
-  type ValidationSchema = z.infer<typeof validationSchema>;
 
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ValidationSchema>({
-    resolver: zodResolver(validationSchema),
+  } = useForm<ContactData>({
+    resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit: SubmitHandler<ValidationSchema> = async (data) => {
-    startTransition(async () => {
+  const onSubmit: SubmitHandler<ContactData> = (data: ContactData): void => {
+    startTransition(async (): Promise<void> => {
       if (!executeRecaptcha) {
-        toast.error('reCAPTCHA is not ready');
+        toast.error(t('verificationFailed'));
+
         return;
       }
 
-      const gRecaptchaToken = await executeRecaptcha('inquirySubmit');
+      try {
+        const gRecaptchaToken: string = await executeRecaptcha('inquirySubmit');
+        if (!gRecaptchaToken) {
+          toast.error(t('verificationFailed'));
 
-      if (!gRecaptchaToken) {
-        toast.error('Failed to get reCAPTCHA token');
-        return;
-      }
+          return;
+        }
 
-      const result = await sendEmail({
-        ...data,
-        gRecaptchaToken,
-      });
-      if (result.success) {
-        toast.success(result.message);
-        reset();
-      } else {
-        toast.error(result.message);
+        const result = await sendEmail({ ...data, gRecaptchaToken });
+        if (result === 'sent') {
+          toast.success(t(result));
+          reset();
+        } else {
+          toast.error(t(result));
+        }
+      } catch {
+        toast.error(t('sendFailed'));
       }
     });
   };
@@ -79,45 +68,48 @@ const Form = () => {
           <Input
             label={t('inputFirstNameLabel')}
             type='text'
-            name='firstName'
+            registration={register('firstName')}
             placeholder={t('inputFirstNamePlaceholder')}
-            error={errors.firstName}
-            register={register}
+            error={
+              errors.firstName?.message
+                ? t(errors.firstName.message)
+                : undefined
+            }
           />
           <Input
             label={t('inputLastNameLabel')}
             type='text'
-            name='lastName'
+            registration={register('lastName')}
             placeholder={t('inputLastNamePlaceholder')}
-            error={errors.lastName}
-            register={register}
+            error={
+              errors.lastName?.message ? t(errors.lastName.message) : undefined
+            }
           />
         </div>
         <div className='flex flex-col gap-4 sm:flex-row'>
           <Input
             label={t('inputEmailLabel')}
             type='email'
-            name='email'
+            registration={register('email')}
             placeholder={t('inputEmailPlaceholder')}
-            error={errors.email}
-            register={register}
+            error={errors.email?.message ? t(errors.email.message) : undefined}
           />
           <Input
             label={t('inputPhoneLabel')}
-            type='text'
-            name='phone'
+            type='tel'
+            registration={register('phone')}
             placeholder={t('inputPhonePlaceholder')}
-            error={errors.phone}
-            register={register}
+            error={errors.phone?.message ? t(errors.phone.message) : undefined}
           />
         </div>
         <TextArea
           label={t('textAreaLabel')}
-          rows='6'
+          rows={6}
           placeholder={t('textAreaPlaceholder')}
-          name='message'
-          error={errors.message}
-          register={register}
+          registration={register('message')}
+          error={
+            errors.message?.message ? t(errors.message.message) : undefined
+          }
         />
         <button
           type='submit'

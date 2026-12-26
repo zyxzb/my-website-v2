@@ -1,5 +1,9 @@
+import { useTranslations } from 'next-intl';
+
 const GalleryLoading = (): React.JSX.Element => {
-  return <p role='status'>Loading projects...</p>;
+  const t = useTranslations('Navigation');
+
+  return <p role='status'>{t('loading')}</p>;
 };
 
 export default GalleryLoading;

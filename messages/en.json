@@ -12,11 +12,20 @@
     "leaveMessageButton": "Contact"
   },
   "ProjectsPage": {
+    "clear": "Clear search",
+    "empty": "No projects found.",
+    "error": "Could not load projects.",
+    "retry": "Try again",
     "title": "Projects Page",
     "searchInputLabel": "Search Projects",
     "searchInputPlaceholder": "Search by name or tags.."
   },
   "ContactPage": {
+    "sent": "Message sent.",
+    "invalid": "Check your form details.",
+    "verificationFailed": "reCAPTCHA verification failed. Please try again.",
+    "sendFailed": "Could not send your message. Please try again.",
+    "tooLong": "This value is too long.",
     "title": "Contact Page",
     "paragraph1": "Let's Work Together on Your next Frontend/React project!",
     "paragraph2": "If you're looking for a reliable and enthusiastic Frontend/React developer to work with, let's team up and create something amazing. I am committed to providing exceptional service and ensuring that your project is completed on time and within budget.",
@@ -48,6 +57,11 @@
     "button": "Home page"
   },
   "Navigation": {
+    "menu": "Navigation menu",
+    "theme": "Toggle theme",
+    "skills": "Skills",
+    "loading": "Loading…",
+    "language": "Change language",
     "home": "Home",
     "projects": "Projects",
     "contact": "Contact",

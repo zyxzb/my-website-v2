@@ -1,8 +1,12 @@
+import { useTranslations } from 'next-intl';
+
 const Loader = (): React.JSX.Element => {
+  const t = useTranslations('Navigation');
+
   return (
     <svg
       role='status'
-      aria-label='Loading'
+      aria-label={t('loading')}
       viewBox='0 0 50 50'
       width={150}
       height={150}

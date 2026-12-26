@@ -1,8 +1,9 @@
-import GoogleRecaptchaProvider from '@/providers/GoogleRecaptchaProvider';
-import Form from '../../components/Form';
-import FormText from '../../components/FormText';
-import Small from '../../components/Small';
 import { getTranslations } from 'next-intl/server';
+
+import Form from '@/app/components/Form';
+import FormText from '@/app/components/FormText';
+import Small from '@/app/components/Small';
+import GoogleRecaptchaProvider from '@/providers/GoogleRecaptchaProvider';
 
 const ContactPage = async (): Promise<React.JSX.Element> => {
   const t = await getTranslations('ContactPage');

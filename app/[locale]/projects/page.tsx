@@ -1,30 +1,20 @@
-import { Suspense } from 'react';
+import { connection } from 'next/server';
 import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
 
-import Small from '@/app/components/Small';
-import GalleryInput from '@/app/components/GalleryInput';
-import GalleryServer from '@/app/components/GalleryServer';
 import GalleryLoading from '@/app/components/GalleryLoading';
+import GalleryServer from '@/app/components/GalleryServer';
+import Small from '@/app/components/Small';
 
-const ProjectsPage = async ({
-  searchParams,
-}: {
-  searchParams: Promise<{
-    q?: string | string[];
-  }>;
-}) => {
-  const { q } = await searchParams;
-  const query = typeof q === 'string' ? q : q?.[0];
+const ProjectsPage = async (): Promise<React.JSX.Element> => {
+  await connection();
   const t = await getTranslations('ProjectsPage');
 
   return (
     <div>
       <Small>{t('title')}</Small>
-      <Suspense>
-        <GalleryInput q={query} />
-      </Suspense>
-      <Suspense key={query} fallback={<GalleryLoading />}>
-        <GalleryServer query={query} />
+      <Suspense fallback={<GalleryLoading />}>
+        <GalleryServer />
       </Suspense>
     </div>
   );

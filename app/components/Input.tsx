@@ -1,31 +1,33 @@
-import { cn } from '@/lib/utils';
-import { FieldError } from 'react-hook-form';
 import { memo } from 'react';
 
-interface InputProps {
-  type: string;
+import { cn } from '@/lib/utils';
+
+import type { UseFormRegisterReturn } from 'react-hook-form';
+
+type InputProps = {
+  type: 'text' | 'email' | 'tel' | 'search';
   placeholder: string;
-  error?: FieldError | undefined;
-  register?: any;
+  error?: string;
+  registration?: UseFormRegisterReturn;
   label: string;
-  name: string;
+  name?: string;
   value?: string;
   children?: React.ReactNode;
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-}
+};
 
 const Input = ({
   type,
   label,
   placeholder,
   error,
-  register,
-  name,
+  registration,
+  name = registration?.name,
   onChange,
   value,
   children,
   ...rest
-}: InputProps) => {
+}: InputProps): React.JSX.Element => {
   return (
     <div className='w-full'>
       <label htmlFor={name} className='mb-2 flex'>
@@ -34,8 +36,10 @@ const Input = ({
       <div className='relative'>
         <input
           id={name}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? `${name}-error` : undefined}
           className={cn(
-            `test-xs w-full border border-darkBlue bg-transparent p-2 !outline-none transition-[border-color] duration-0 dark:border-white ${
+            `w-full border border-darkBlue bg-transparent p-2 transition-[border-color] duration-0 dark:border-white ${
               error ? 'border-rose-400 dark:border-rose-400' : ''
             }`,
           )}
@@ -44,15 +48,19 @@ const Input = ({
           autoComplete='off'
           onChange={onChange}
           value={value}
-          {...(register && register(name))}
+          {...registration}
           {...rest}
         />
         {children}
       </div>
 
       {error && (
-        <span className='error-message mt-1 flex text-sm text-rose-400'>
-          {error.message}
+        <span
+          role='alert'
+          id={`${name}-error`}
+          className='error-message mt-1 flex text-sm text-rose-400'
+        >
+          {error}
         </span>
       )}
     </div>

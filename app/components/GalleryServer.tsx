@@ -1,24 +1,12 @@
-import type { Project } from '@/lib/queries';
+import Gallery from '@/app/components/Gallery';
 import { getProjects } from '@/lib/queries';
-import Card from './Card';
-import GalleryCards from './GalleryCards';
 
-type GalleryServerProps = {
-  query: string | undefined;
-};
+import type { Project } from '@/lib/queries';
 
-const GalleryServer = async ({ query }: GalleryServerProps) => {
-  const projects = await getProjects(query);
+const GalleryServer = async (): Promise<React.JSX.Element> => {
+  const projects: Project[] = await getProjects();
 
-  if (!projects.length) return <p>No projects found 😞</p>;
-
-  return (
-    <GalleryCards>
-      {projects.map((project: Project) => (
-        <Card key={project._id} project={project} />
-      ))}
-    </GalleryCards>
-  );
+  return <Gallery projects={projects} />;
 };
 
 export default GalleryServer;

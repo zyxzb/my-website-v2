@@ -1,16 +1,17 @@
-import type { Metadata } from 'next';
-import { Toaster } from 'react-hot-toast';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
-import { routing } from '@/i18n/routing';
+import { Toaster } from 'react-hot-toast';
 
-import Header from '../components/Header';
-import Nav from '../components/Nav';
+import Header from '@/app/components/Header';
+import Nav from '@/app/components/Nav';
 import ThemeScript from '@/app/components/ThemeScript';
+import { inconsolata } from '@/fonts/fonts';
+import { routing } from '@/i18n/routing';
 import ThemeProvider from '@/providers/ThemeProvider';
 
-import { inconsolata } from '@/fonts/fonts';
 import '@/app/globals.css';
+
+import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'React / FrontEnd Developer',

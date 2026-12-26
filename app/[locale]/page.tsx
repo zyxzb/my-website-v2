@@ -1,7 +1,8 @@
 import { getTranslations } from 'next-intl/server';
-import HomeTextSection from '../components/HomeTextSection';
-import Small from '../components/Small';
-import TitleAnimationWrapper from '../components/TitleAnimationWrapper';
+
+import HomeTextSection from '@/app/components/HomeTextSection';
+import Small from '@/app/components/Small';
+import TitleAnimationWrapper from '@/app/components/TitleAnimationWrapper';
 
 const HomePage = async (): Promise<React.JSX.Element> => {
   const t = await getTranslations('HomePage');
