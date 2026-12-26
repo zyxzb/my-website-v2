@@ -1,3 +1,4 @@
+import type { Project } from '@/lib/queries';
 import { getProjects } from '@/lib/queries';
 import Card from './Card';
 import GalleryCards from './GalleryCards';
@@ -13,7 +14,7 @@ const GalleryServer = async ({ query }: GalleryServerProps) => {
 
   return (
     <GalleryCards>
-      {projects.map((project: any) => (
+      {projects.map((project: Project) => (
         <Card key={project._id} project={project} />
       ))}
     </GalleryCards>

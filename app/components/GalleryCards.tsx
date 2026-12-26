@@ -1,19 +1,17 @@
-'use client';
+import { Children } from 'react';
+import type { ReactNode } from 'react';
 
-import dynamic from 'next/dynamic';
-import GalleryLoading from '@/app/components/GalleryLoading';
+const GalleryCards = ({
+  children,
+}: {
+  children: ReactNode;
+}): React.JSX.Element => {
+  const layout: string =
+    Children.count(children) === 2
+      ? 'grid grid-cols-1 items-start gap-4 md:grid-cols-2'
+      : 'columns-1 gap-4 md:columns-2 [&>*]:mb-4 [&>*]:break-inside-avoid';
 
-const Masonry = dynamic(() => import('react-layout-masonry'), {
-  ssr: false,
-  loading: () => <GalleryLoading />,
-});
-
-const GalleryCards = ({ children }: { children: React.ReactNode }) => {
-  return (
-    <Masonry columns={{ 640: 1, 768: 2 }} gap={16}>
-      {children}
-    </Masonry>
-  );
+  return <div className={layout}>{children}</div>;
 };
 
 export default GalleryCards;

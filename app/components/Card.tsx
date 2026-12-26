@@ -1,25 +1,12 @@
 import Link from 'next/link';
 import { urlFor } from '@/lib/sanity';
-import ImageServer from './ImageServer';
+import Image from 'next/image';
+import type { Project } from '@/lib/queries';
 import Tags from './Tags';
 
-export type ProjectProps = {
-  _id: string;
-  name: string;
-  githubUrl: string;
-  liveUrl: string;
-  images: any;
-  tags: string[];
-  descriptions: string;
-  slug: string;
-};
+const Card = ({ project }: { project: Project }): React.JSX.Element => {
+  const { name, githubUrl, liveUrl, cover, tags } = project;
 
-interface CardProps {
-  project: ProjectProps;
-}
-
-const Card = ({ project }: CardProps) => {
-  const { name, githubUrl, liveUrl, images, tags } = project;
   return (
     <div className='group relative inline-block max-h-max w-full overflow-hidden rounded-md border border-darkBlue transition-[border-color] duration-500 last-of-type:mb-0 dark:border-white'>
       {/* Top */}
@@ -46,17 +33,18 @@ const Card = ({ project }: CardProps) => {
           </Link>
         </div>
       </div>
-      {/* Img section */}
-      <div className='relative'>
-        <ImageServer
-          src={urlFor(images[0]).url()}
+      {cover?.image.asset?._ref ? (
+        <Image
+          src={urlFor(cover.image).url()}
           alt={name}
-          className={`h-full w-full object-cover`}
-          width={500}
-          height={300}
-          loading='lazy'
+          className='h-auto w-full'
+          width={cover.dimensions?.width ?? 500}
+          height={cover.dimensions?.height ?? 300}
+          sizes='(min-width: 1536px) 616px, (min-width: 768px) calc(50vw - 152px), calc(100vw - 24px)'
+          placeholder={cover.lqip ? 'blur' : 'empty'}
+          blurDataURL={cover.lqip || undefined}
         />
-      </div>
+      ) : null}
       {/* Tech  */}
       <div className={`max-h-max w-full p-2 text-sm lg:p-3`}>
         <Tags tags={tags} />

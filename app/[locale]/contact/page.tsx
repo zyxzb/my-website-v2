@@ -1,3 +1,4 @@
+import GoogleRecaptchaProvider from '@/providers/GoogleRecaptchaProvider';
 import Form from '../../components/Form';
 import FormText from '../../components/FormText';
 import Small from '../../components/Small';
@@ -11,7 +12,9 @@ const ContactPage = async (): Promise<React.JSX.Element> => {
       <Small>{t('title')}</Small>
       <div className='mx-auto max-w-[800px] text-center'>
         <FormText />
-        <Form />
+        <GoogleRecaptchaProvider>
+          <Form />
+        </GoogleRecaptchaProvider>
       </div>
     </div>
   );
